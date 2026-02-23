@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Tablero de Control de Pobreza en México (2008-2018)</title>
+
+  <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+  <script type="text/javascript">
+    google.charts.load('current', { packages: ['corechart'] });
+
+    google.charts.setOnLoadCallback(drawPobrezaChart);
+    google.charts.setOnLoadCallback(drawPobrezaExtremaChart);
+    google.charts.setOnLoadCallback(drawCarenciaServiciosBasicosChart);
+    google.charts.setOnLoadCallback(drawCarenciasSocialesChart);
+    google.charts.setOnLoadCallback(drawPobrezaRuralUrbanaChart);
+
+    function drawPobrezaChart() {
+      var data = google.visualization.arrayToDataTable([
+        ['Año', 'Número de personas en situación de pobreza (millones)'],
+        ['2008', 49.5],
+        ['2010', null],
+        ['2012', null],
+        ['2014', null],
+        ['2016', null],
+        ['2018', 52.4]
+      ]);
+
+      var options = {
+        title: 'Evolución del número de personas en situación de pobreza (2008-2018)',
+        curveType: 'function',
+        legend: { position: 'bottom' }
+      };
+
+      var chart = new google.visualization.LineChart(
+        document.getElementById('curve_chart')
+      );
+      chart.draw(data, options);
+    }
+
+    function drawPobrezaExtremaChart() {
+      var data = google.visualization.arrayToDataTable([
+        ['Entidad Federativa', '2008 (%)', '2018 (%)'],
+        ['Chiapas', 77.0, 76.4],
+        ['Guerrero', 68.4, 66.5],
+        ['Oaxaca', 61.8, 66.4],
+        ['Veracruz', 51.2, 61.8]
+      ]);
+
+      var options = {
+        title: 'Porcentaje de población en pobreza extrema por entidad federativa (2008 vs. 2018)',
+        chartArea: { width: '50%' },
+        hAxis: {
+          title: 'Porcentaje',
+          minValue: 0
+        },
+        vAxis: {
+          title: 'Entidad Federativa'
+        }
+      };
+
+      var chart = new google.visualization.BarChart(
+        document.getElementById('bar_chart')
+      );
+      chart.draw(data, options);
+    }
+
+    function drawCarenciaServiciosBasicosChart() {
+      var data = google.visualization.arrayToDataTable([
+        ['Año', 'Porcentaje de la población con carencia por acceso a servicios básicos en la vivienda (%)'],
+        ['2018', 19.8]
+      ]);
+
+      var options = {
+        title: 'Distribución de la carencia por acceso a servicios básicos en la vivienda (2018)',
+        is3D: true
+      };
+
+      var chart = new google.visualization.PieChart(
+        document.getElementById('pie_chart')
+      );
+      chart.draw(data, options);
+    }
+
+    function drawCarenciasSocialesChart() {
+      var data = google.visualization.arrayToDataTable([
+        ['Carencia Social', '2008 (%)', '2018 (%)'],
+        ['Rezago educativo', 21.9, 16.9],
+        ['Servicios de salud', 38.4, 16.2],
+        ['Seguridad social', 65.0, 57.3],
+        ['Calidad y espacios de vivienda', 17.7, 11.1],
+        ['Servicios básicos en vivienda', 22.9, 19.8],
+        ['Alimentación', 21.7, 20.4]
+      ]);
+
+      var options = {
+        title: 'Carencias sociales (2008 vs. 2018)',
+        chartArea: { width: '50%' },
+        hAxis: {
+          title: 'Porcentaje',
+          minValue: 0
+        },
+        vAxis: {
+          title: 'Carencia Social'
+        }
+      };
+
+      var chart = new google.visualization.BarChart(
+        document.getElementById('carencias_sociales_chart')
+      );
+      chart.draw(data, options);
+    }
+
+    function drawPobrezaRuralUrbanaChart() {
+      var data = google.visualization.arrayToDataTable([
+        ['Año', 'Pobreza Rural (%)', 'Pobreza Urbana (%)'],
+        ['2008', 62.5, 38.9],
+        ['2010', null, null],
+        ['2012', null, null],
+        ['2014', null, null],
+        ['2016', null, null],
+        ['2018', 55.3, 37.6]
+      ]);
+
+      var options = {
+        title: 'Relación entre la pobreza rural y urbana (2008-2018)',
+        hAxis: { title: 'Año', minValue: 2008, maxValue: 2018 },
+        vAxis: { title: 'Porcentaje', minValue: 0, maxValue: 100 },
+        legend: 'none'
+      };
+
+      var chart = new google.visualization.ScatterChart(
+        document.getElementById('scatter_chart')
+      );
+      chart.draw(data, options);
+    }
+  </script>
+</head>
+
+<body>
+  <h1>Tablero de Control de Pobreza en México (2008-2018)</h1>
+
+  <div id="curve_chart" style="width: 900px; height: 500px;"></div>
+  <div id="bar_chart" style="width: 900px; height: 500px;"></div>
+  <div id="pie_chart" style="width: 900px; height: 500px;"></div>
+  <div id="carencias_sociales_chart" style="width: 900px; height: 500px;"></div>
+  <div id="scatter_chart" style="width: 900px; height: 500px;"></div>
+</body>
+</html>
